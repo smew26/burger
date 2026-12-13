@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ОФГ: подготовка к экзамену</title>
+<meta name="claude:search" content="A study site for a financial literacy final exam with a bank of 331 multiple-choice questions in Russian across 14 sections. You can run through every question in random order with right and wrong counters, practise one section with instant feedback, or sit a 40-question mock exam and review your mistakes afterwards. Progress, results and mistakes are saved between visits. Similar to a flashcard trainer or an exam simulator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#221f1c);--ink:light-dark(#141210,#eeeae4);
+--mute:light-dark(#5f5a53,#a7a097);--line:light-dark(#d4cfc7,#38332e);--soft:light-dark(#f3f1ed,#2a2622);
+--acc:light-dark(#c8371e,#e6583e);--ok:light-dark(#1d7a3c,#4cc27a);--okbg:light-dark(#e3f3e8,#15301f);
+--badbg:light-dark(#fbe6e1,#3a1b14);--bar:light-dark(#141210,#eeeae4);--on:light-dark(#fff,#141210)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800}
+h1{font-size:clamp(32px,5vw,50px);letter-spacing:-.02em}
+h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.01em}
+h3{font-size:18px;font-weight:700}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+header{background:#141210;color:#f2efe9}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;min-height:64px;padding-block:8px}
+.logo{font-weight:800;font-size:19px;display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;color:inherit}
+.logo i{width:14px;height:14px;background:#c8371e;display:inline-block}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
+nav button{background:none;border:0;color:#cfc9c0;padding:10px 12px;min-height:44px;font-weight:600;font-size:15px}
+nav button[aria-current=true]{color:#fff;box-shadow:inset 0 -3px 0 #c8371e}
+main{padding:clamp(20px,4vw,40px) 0 64px}
+.muted{color:var(--mute)}
+.panel{background:var(--panel);border:1px solid var(--line);padding:clamp(16px,2.5vw,28px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border:2px solid var(--ink);background:var(--ink);color:var(--on);font-weight:700;font-size:16px}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.red{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.sm{min-height:40px;padding:6px 14px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:end;margin-bottom:28px}
+.hero p{font-size:17px;max-width:60ch;margin:14px 0 0}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.fig{background:var(--panel);padding:16px}
+.fig b{display:block;font-size:clamp(26px,3.4vw,38px);line-height:1.05;font-weight:800}
+.fig span{font-size:14px;color:var(--mute)}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:36px}
+.mode{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);padding:22px}
+.mode .n{font-size:14px;font-weight:700;color:var(--acc)}
+.mode p{margin:0;color:var(--mute);flex:1}
+.mode.main{background:var(--ink);color:var(--on);border-color:var(--ink)}
+.mode.main p{color:inherit;opacity:.75}
+.mode.main .btn{background:var(--acc);border-color:var(--acc);color:#fff}
+.resume{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:var(--acc);color:#fff;padding:16px 22px;margin-bottom:24px}
+.resume .btn{background:#fff;border-color:#fff;color:#141210}
+.resume .btn.alt{background:transparent;color:#fff}
+.sect-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px;margin:0 0 14px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line)}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;font-weight:600;color:var(--mute)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{height:10px;background:var(--soft);position:relative;min-width:80px}
+.track i{position:absolute;inset:0 auto 0 0;background:var(--bar)}
+.track i.r{background:var(--acc)}
+.track i.g{background:var(--ok)}
+.sname{font-weight:600}
+.sname small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+/* play */
+.play{max-width:860px;margin:0 auto}
+.ptop{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.ptop h2{font-size:20px}
+.counts{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:6px 12px;font-weight:700;font-size:14px;background:var(--panel);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.chip.g{background:var(--okbg);color:var(--ok);border-color:transparent}
+.chip.r{background:var(--badbg);color:var(--acc);border-color:transparent}
+.pbar{height:6px;background:var(--line);margin-bottom:20px}
+.pbar i{display:block;height:100%;background:var(--acc)}
+.qcard{background:var(--panel);border:1px solid var(--line);padding:clamp(18px,3vw,32px)}
+.qmeta{font-size:13px;color:var(--mute);margin-bottom:10px}
+.qtext{font-size:clamp(19px,2.4vw,23px);font-weight:700;line-height:1.3;margin:0 0 22px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 14px;background:var(--panel);border:2px solid var(--line);font-size:16px;line-height:1.4}
+.opt b{flex:none;width:28px;height:28px;display:grid;place-items:center;background:var(--soft);font-size:14px}
+.opt span{padding-top:3px}
+.opt:not(:disabled):hover{border-color:var(--ink)}
+.opt.sel{border-color:var(--ink);background:var(--soft)}
+.opt.sel b{background:var(--ink);color:var(--on)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok b{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--acc);background:var(--badbg)}
+.opt.bad b{background:var(--acc);color:#fff}
+.opt.dim{opacity:.55}
+.opt:disabled{cursor:default}
+.fb{margin-top:18px;padding:12px 16px;font-weight:700}
+.fb.g{background:var(--okbg);color:var(--ok)}
+.fb.r{background:var(--badbg);color:var(--acc)}
+.pnav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin-top:22px}
+.grid button{min-height:42px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+.grid button.a{background:var(--ink);color:var(--on);border-color:var(--ink)}
+.grid button.g{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+.grid button.r{background:var(--badbg);color:var(--acc);border-color:var(--acc)}
+.grid button.cur{outline:3px solid var(--acc);outline-offset:1px}
+.hint{font-size:13px;color:var(--mute);margin-top:14px}
+/* results */
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-bottom:24px}
+.big{font-size:clamp(72px,14vw,140px);font-weight:800;line-height:.9;letter-spacing:-.04em}
+.big small{font-size:.4em}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:24px 0 12px}
+.tabs button{min-height:40px;padding:6px 14px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:14px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--on);border-color:var(--ink)}
+.rl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rl li{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--ok);padding:14px 16px}
+.rl li.bad{border-left-color:var(--acc)}
+.rq{font-weight:600}
+.ra,.rc{font-size:15px;margin-top:4px;color:var(--mute)}
+.rc{color:var(--ok);font-weight:600}
+.ra s{color:var(--acc)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;margin-right:6px;background:var(--okbg);color:var(--ok);vertical-align:2px}
+.bad .tag{background:var(--badbg);color:var(--acc)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.hist li:last-child{border-bottom:0}
+.hist .pct{font-weight:800;font-size:20px;font-variant-numeric:tabular-nums}
+.mbars{display:flex;align-items:flex-end;gap:6px;height:140px;border-bottom:1px solid var(--line);padding-top:20px}
+.mbars div{flex:1;max-width:44px;background:var(--ink);position:relative}
+.mbars div.hi{background:var(--acc)}
+.mbars span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:12px;font-weight:700;padding-bottom:2px}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+dialog{border:0;padding:24px;max-width:440px;width:calc(100% - 32px);background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog p{margin:0 0 20px;font-size:17px}
+.alloc{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.alloc span{font-size:12px;padding:2px 6px;background:rgba(255,255,255,.12)}
+footer{font-size:13px;color:var(--mute);padding:20px 0 40px}
+@media(max-width:860px){.hero,.score,.cols{grid-template-columns:minmax(0,1fr)}.modes{grid-template-columns:minmax(0,1fr)}nav{margin-left:0}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:10px 8px}.hide-s{display:none}.figs .fig{padding:12px}}
+@media(prefers-reduced-motion:no-preference){.opt,.btn{transition:border-color .12s,background .12s}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<button class="logo" data-act="go" data-v="home"><i></i>ОФГ · экзамен</button>
+<nav id="nav">
+<button data-act="go" data-v="home">Главная</button>
+<button data-act="go" data-v="sections">По разделам</button>
+<button data-act="go" data-v="progress">Прогресс</button>
+</nav>
+</div></header>
+<main><div class="wrap" id="app"><p class="muted">Загрузка вопросов…</p></div></main>
+<footer><div class="wrap" id="foot">Прогресс сохраняется в этом браузере.</div></footer>
+<dialog id="dlg"><p id="dlgt"></p><div class="row" id="dlgb"></div></dialog>
+<script src="data.js"></script>
+<script>
+{
+const QB = window.QB, Q = QB.questions, S = QB.sections;
+const byId = {}; Q.forEach(q => byId[q.id] = q);
+const secQ = S.map((_, s) => Q.filter(q => q.s === s).map(q => q.id));
+const KEY = 'ofg-study-v1', L = 'АБВГДЕ', MOCK = 40, HIST = 30;
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const blank = () => ({v:1, updated:0, q:{}, active:null, history:[]});
+const load = () => { try { const r = JSON.parse(localStorage.getItem(KEY)); if (r && r.v === 1) return Object.assign(blank(), r); } catch (e) {} return blank(); };
+let st = load();
+let view = {name: 'home'};
+let db = null, uid = null, syncT = null;
+
+function save() {
+  st.updated = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  if (db) { clearTimeout(syncT); syncT = setTimeout(push, 1500); }
+}
+async function push() {
+  try { await db.doc('data/users/' + uid + '/state').set({json: JSON.stringify(st), updated: st.updated}); setFoot('Прогресс сохранён в браузере и в вашем профиле Claude.'); }
+  catch (e) { setFoot('Прогресс сохранён в этом браузере.'); }
+}
+const setFoot = t => document.getElementById('foot').textContent = t;
+
+const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const mkItems = ids => shuf(ids).map(i => ({i, o: shuf([...byId[i].o.keys()]).join(''), p: null}));
+const optIdx = (it, k) => +it.o[k];
+const isOk = it => it.p !== null && optIdx(it, it.p) === byId[it.i].c;
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const plural = (n, a, b, c) => { const m = n % 10, h = n % 100; return n + ' ' + (m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 10 || h >= 20) ? b : c); };
+const fmtDate = t => new Date(t).toLocaleString('ru-RU', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
+const fmtDur = ms => { const m = Math.round(ms / 60000); return m < 1 ? 'меньше минуты' : m < 60 ? m + ' мин' : Math.floor(m / 60) + ' ч ' + (m % 60) + ' мин'; };
+const mistakes = () => Q.filter(q => st.q[q.id] && st.q[q.id].l === 0).map(q => q.id);
+
+function alloc() {
+  const T = Q.length, n = secQ.map(x => x.length);
+  const a = n.map(x => Math.max(1, Math.floor(MOCK * x / T)));
+  const fr = n.map((x, i) => ({i, f: MOCK * x / T - Math.floor(MOCK * x / T)})).sort((x, y) => y.f - x.f);
+  let sum = a.reduce((x, y) => x + y, 0), k = 0;
+  while (sum < MOCK) { a[fr[k++ % fr.length].i]++; sum++; }
+  while (sum > MOCK) { a[a.indexOf(Math.max(...a))]--; sum--; }
+  return a;
+}
+const ALLOC = alloc();
+
+function record(it) {
+  const r = st.q[it.i] || (st.q[it.i] = {a:0, c:0, l:0});
+  const ok = isOk(it); r.a++; if (ok) r.c++; r.l = ok ? 1 : 0; r.t = Date.now();
+}
+
+const TYPES = {all: 'Все вопросы', sec: 'Раздел', mock: 'Пробный экзамен', mist: 'Работа над ошибками'};
+
+async function start(type, opt = {}) {
+  if (st.active && st.active.items.some(x => x.p !== null)) {
+    const c = await ask('У вас есть незавершённая сессия «' + st.active.title + '». Что сделать с ней?', [['Завершить и начать новую', 'new', 'red'], ['Отмена', null, 'alt']]);
+    if (!c) return;
+    finish(true);
+  }
+  let ids, title, fb = true;
+  if (type === 'all') { ids = Q.map(q => q.id); title = 'Все вопросы'; }
+  else if (type === 'sec') { ids = secQ[opt.s]; title = 'Раздел ' + (opt.s + 1) + '. ' + S[opt.s]; }
+  else if (type === 'mist') { ids = opt.ids; title = opt.title || 'Работа над ошибками'; }
+  else { ids = []; ALLOC.forEach((n, s) => ids.push(...shuf(secQ[s]).slice(0, n))); title = 'Пробный экзамен'; fb = false; }
+  if (!ids.length) return;
+  let items = mkItems(ids);
+  if (type === 'mock') items.sort((a, b) => byId[a.i].s - byId[b.i].s);
+  st.active = {id: Date.now(), type, title, sec: opt.s, fb, items, cur: 0, start: Date.now(), end: null};
+  save(); go('play');
+}
+
+function finish(silent) {
+  const s = st.active; if (!s) return;
+  s.end = Date.now();
+  if (!s.fb) s.items.forEach(record);
+  const answered = s.items.filter(x => x.p !== null);
+  if (answered.length || !s.fb) {
+    s.score = s.fb ? pct(answered.filter(isOk).length, answered.length) : pct(s.items.filter(isOk).length, s.items.length);
+    st.history.unshift(s); st.history = st.history.slice(0, HIST);
+  }
+  st.active = null; save();
+  if (!silent) { if (answered.length || !s.fb) go('result', {id: s.id}); else go('home'); }
+}
+
+function ask(text, btns) {
+  const d = document.getElementById('dlg');
+  document.getElementById('dlgt').textContent = text;
+  const b = document.getElementById('dlgb');
+  b.innerHTML = btns.map((x, i) => `<button class="btn ${x[2] || ''}" data-i="${i}">${esc(x[0])}</button>`).join('');
+  return new Promise(res => {
+    b.onclick = e => { const t = e.target.closest('button'); if (!t) return; d.close(); res(btns[+t.dataset.i][1]); };
+    d.oncancel = () => res(null);
+    d.showModal();
+  });
+}
+
+function go(name, extra = {}) { view = Object.assign({name}, extra); render(); window.scrollTo(0, 0); }
+
+/* ---------- views ---------- */
+function stats() {
+  const seen = Object.keys(st.q).length;
+  let a = 0, c = 0, m = 0;
+  for (const k in st.q) { a += st.q[k].a; c += st.q[k].c; if (st.q[k].l) m++; }
+  const mocks = st.history.filter(h => h.type === 'mock');
+  return {seen, a, c, m, acc: pct(c, a), mocks, best: mocks.length ? Math.max(...mocks.map(x => x.score)) : null};
+}
+
+function secRow(s) {
+  const ids = secQ[s]; let seen = 0, a = 0, c = 0, m = 0;
+  ids.forEach(i => { const r = st.q[i]; if (r) { seen++; a += r.a; c += r.c; if (r.l) m++; } });
+  return {n: ids.length, seen, acc: pct(c, a), a, m};
+}
+
+function vHome() {
+  const t = stats(), mk = mistakes(), act = st.active;
+  const lastMock = t.mocks[0];
+  return `
+  ${act ? `<div class="resume"><div><b>Незавершённая сессия: ${esc(act.title)}</b><br><span>Отвечено ${act.items.filter(x => x.p !== null).length} из ${act.items.length}</span></div>
+    <div class="row"><button class="btn" data-act="go" data-v="play">Продолжить</button><button class="btn alt" data-act="end">Завершить</button></div></div>` : ''}
+  <section class="hero">
+    <div><h1>Подготовка к экзамену по ОФГ</h1>
+    <p class="muted">Основы финансовой грамотности:${Q.length} вопросов с вариантами ответа, ${S.length} разделов. Все ответы, ошибки и результаты сохраняются автоматически.</p></div>
+    <div class="figs">
+      <div class="fig"><b>${t.m}<small class="muted" style="font-size:.45em"> / ${Q.length}</small></b><span>вопросов освоено</span></div>
+      <div class="fig"><b>${t.a ? t.acc + '%' : '—'}</b><span>точность ответов</span></div>
+      <div class="fig"><b>${lastMock ? lastMock.score + '%' : '—'}</b><span>последний пробный экзамен</span></div>
+    </div>
+  </section>
+  <section class="modes">
+    <div class="mode"><span class="n">Режим 1</span><h3>Все вопросы</h3><p>Все ${Q.length} вопросов в случайном порядке, счётчик верных и неверных ответов, подробная статистика в конце.</p><button class="btn" data-act="start" data-t="all">Начать</button></div>
+    <div class="mode"><span class="n">Режим 2</span><h3>По разделам</h3><p>Выберите один раздел и тренируйтесь только на его вопросах. Сразу видно, верен ли ответ.</p><button class="btn" data-act="go" data-v="sections">Выбрать раздел</button></div>
+    <div class="mode main"><span class="n" style="color:inherit;opacity:.8">Режим 3</span><h3>Пробный экзамен</h3><p>${MOCK} вопросов из всех разделов пропорционально их доле в банке. Итог в процентах, затем разбор и работа над ошибками.</p><button class="btn" data-act="start" data-t="mock">Начать экзамен</button></div>
+  </section>
+  ${mk.length ? `<div class="panel row" style="justify-content:space-between;margin-bottom:36px"><div><h3>Работа над ошибками</h3><span class="muted">${plural(mk.length, 'вопрос', 'вопроса', 'вопросов')}, на которые вы в последний раз ответили неверно</span></div><button class="btn red" data-act="mist">Повторить ошибки</button></div>` : ''}
+  ${secTable(true)}`;
+}
+
+function secTable(home) {
+  return `<div class="sect-h"><h2>${home ? 'Прогресс по разделам' : 'Выберите раздел'}</h2><span class="muted">Освоено — последний ответ на вопрос верный</span></div>
+  <table><thead><tr><th>Раздел</th><th class="hide-s">Вопросов</th><th>Освоено</th><th class="hide-s">Точность</th><th></th></tr></thead><tbody>
+  ${S.map((name, s) => { const r = secRow(s); return `<tr>
+    <td class="sname">${s + 1}. ${esc(name)}<small>${r.seen ? 'изучено ' + r.seen + ' из ' + r.n : 'ещё не начат'}</small></td>
+    <td class="num hide-s">${r.n}</td>
+    <td><div class="track" title="${r.m} из ${r.n}"><i class="${r.m === r.n ? 'g' : ''}" style="width:${pct(r.m, r.n)}%"></i></div><small class="muted">${r.m} / ${r.n}</small></td>
+    <td class="num hide-s">${r.a ? r.acc + '%' : '—'}</td>
+    <td style="text-align:right"><button class="btn sm ${home ? 'alt' : ''}" data-act="start" data-t="sec" data-s="${s}">Тренировать</button></td></tr>`; }).join('')}
+  </tbody></table>`;
+}
+
+function vSections() { return secTable(false); }
+
+function optsHtml(it, mode) {
+  const q = byId[it.i], answered = it.p !== null;
+  return [...it.o].map((d, k) => {
+    const oi = +d; let cls = 'opt';
+    if (mode === 'mock') { if (it.p === k) cls += ' sel'; }
+    else if (answered || mode === 'review') { if (oi === q.c) cls += ' ok'; else if (it.p === k) cls += ' bad'; else cls += ' dim'; }
+    const dis = mode === 'review' || (mode === 'fb' && answered) ? ' disabled' : '';
+    return `<button class="${cls}" data-act="pick" data-k="${k}"${dis}><b>${L[k]}</b><span>${esc(q.o[oi])}</span></button>`;
+  }).join('');
+}
+
+function vPlay() {
+  const s = st.active; if (!s) return vHome();
+  const it = s.items[s.cur], q = byId[it.i], n = s.items.length;
+  const done = s.items.filter(x => x.p !== null), ok = done.filter(isOk).length;
+  const meta = `<div class="qmeta">Вопрос ${s.cur + 1} из ${n} · Раздел ${q.s + 1}. ${esc(S[q.s])}</div><p class="qtext">${esc(q.q)}</p>`;
+  if (s.fb) {
+    const answered = it.p !== null, good = isOk(it);
+    return `<div class="play">
+      <div class="ptop"><h2>${esc(s.title)}</h2><div class="counts"><span class="chip g">Верно: ${ok}</span><span class="chip r">Неверно: ${done.length - ok}</span><span class="chip">Осталось: ${n - done.length}</span></div></div>
+      <div class="pbar"><i style="width:${pct(done.length, n)}%"></i></div>
+      <div class="qcard">${meta}<div class="opts">${optsHtml(it, 'fb')}</div>
+      ${answered ? `<div class="fb ${good ? 'g' : 'r'}">${good ? 'Верно!' : 'Неверно. Правильный ответ: ' + L[it.o.indexOf(String(q.c))]}</div>` : ''}
+      </div>
+      <div class="pnav"><button class="btn alt" data-act="end">Завершить</button>
+      <button class="btn" data-act="next" ${answered ? '' : 'disabled'}>${s.cur + 1 === n ? 'Показать результаты' : 'Далее'}</button></div>
+      <p class="hint">Клавиши: 1–5 — выбрать ответ, Enter — дальше.</p></div>`;
+  }
+  return `<div class="play">
+    <div class="ptop"><h2>${esc(s.title)}</h2><div class="counts"><span class="chip">Отвечено: ${done.length} / ${n}</span></div></div>
+    <div class="pbar"><i style="width:${pct(done.length, n)}%"></i></div>
+    <div class="qcard">${meta}<div class="opts">${optsHtml(it, 'mock')}</div></div>
+    <div class="pnav"><button class="btn alt" data-act="prev" ${s.cur ? '' : 'disabled'}>Назад</button>
+    ${s.cur + 1 < n ? `<button class="btn" data-act="mnext">Далее</button>` : `<button class="btn red" data-act="end">Завершить экзамен</button>`}</div>
+    <div class="grid">${s.items.map((x, i) => `<button class="${x.p !== null ? 'a' : ''} ${i === s.cur ? 'cur' : ''}" data-act="jump" data-i="${i}" aria-label="Вопрос ${i + 1}">${i + 1}</button>`).join('')}</div>
+    <div class="row" style="margin-top:18px;justify-content:space-between"><span class="hint" style="margin:0">Ответ можно изменить до завершения. Клавиши: 1–5, ← →.</span><button class="btn sm red" data-act="end">Завершить экзамен</button></div></div>`;
+}
+
+const findH = id => st.history.find(h => h.id === id);
+
+function rowItem(it, n) {
+  const q = byId[it.i], ok = isOk(it);
+  const yours = it.p === null ? 'нет ответа' : esc(q.o[optIdx(it, it.p)]);
+  return `<li class="${ok ? '' : 'bad'}"><div class="rq"><span class="tag">${ok ? 'Верно' : 'Ошибка'}</span>${n}. ${esc(q.q)}</div>
+  ${ok ? `<div class="ra">Ваш ответ: ${yours}</div>` : `<div class="ra">Ваш ответ: <s>${yours}</s></div><div class="rc">Правильно: ${esc(q.o[q.c])}</div>`}</li>`;
+}
+
+function vResult() {
+  const h = findH(view.id); if (!h) return vHome();
+  const items = h.fb ? h.items.filter(x => x.p !== null) : h.items;
+  const ok = items.filter(isOk).length, bad = items.length - ok;
+  const f = view.f || 'all';
+  const list = items.map((it, i) => [it, i]).filter(([it]) => f === 'all' || (f === 'ok') === isOk(it));
+  const secs = S.map((name, s) => { const xs = items.filter(x => byId[x.i].s === s); return {name, s, n: xs.length, ok: xs.filter(isOk).length}; }).filter(x => x.n);
+  return `
+  <div class="score"><div class="big" style="color:${h.score >= 50 ? 'var(--ink)' : 'var(--acc)'}">${h.score}<small>%</small></div>
+  <div><h2>${esc(h.title)}: ${h.type === 'mock' ? 'итог экзамена' : 'результаты'}</h2>
+  <p class="muted" style="margin:8px 0 16px">${fmtDate(h.start)} · ${fmtDur(h.end - h.start)} · верно ${ok} из ${items.length}${h.fb && items.length < h.items.length ? ' (отвечено ' + items.length + ' из ' + h.items.length + ')' : ''}</p>
+  <div class="counts" style="margin-bottom:16px"><span class="chip g">Верно: ${ok}</span><span class="chip r">Неверно: ${bad}</span></div>
+  <div class="row">
+    ${h.type === 'mock' ? `<button class="btn" data-act="review" data-id="${h.id}">Начать разбор</button>` : ''}
+    ${bad ? `<button class="btn red" data-act="fix" data-id="${h.id}">Работа над ошибками (${bad})</button>` : ''}
+    <button class="btn alt" data-act="go" data-v="home">На главную</button></div></div></div>
+  ${secs.length > 1 ? `<h3 style="margin:8px 0 12px">По разделам</h3><table><tbody>${secs.map(x => `<tr><td class="sname">${x.s + 1}. ${esc(x.name)}</td><td style="width:30%"><div class="track"><i class="${x.ok === x.n ? 'g' : x.ok / x.n < .5 ? 'r' : ''}" style="width:${pct(x.ok, x.n)}%"></i></div></td><td class="num">${x.ok} / ${x.n}</td></tr>`).join('')}</tbody></table>` : ''}
+  <div class="tabs">${[['all', 'Все (' + items.length + ')'], ['ok', 'Верные (' + ok + ')'], ['bad', 'Ошибки (' + bad + ')']].map(([k, t]) => `<button data-act="filter" data-f="${k}" aria-pressed="${f === k}">${t}</button>`).join('')}</div>
+  ${list.length ? `<ol class="rl">${list.map(([it, i]) => rowItem(it, i + 1)).join('')}</ol>` : '<div class="panel empty">Здесь пусто.</div>'}`;
+}
+
+function vReview() {
+  const h = findH(view.id); if (!h) return vHome();
+  const i = view.i || 0, it = h.items[i], q = byId[it.i], ok = isOk(it);
+  const bad = h.items.filter(x => !isOk(x)).length;
+  return `<div class="play">
+    <div class="ptop"><h2>Разбор: ${esc(h.title)} · ${h.score}%</h2><div class="counts"><span class="chip g">Верно: ${h.items.length - bad}</span><span class="chip r">Неверно: ${bad}</span></div></div>
+    <div class="qcard"><div class="qmeta">Вопрос ${i + 1} из ${h.items.length} · Раздел ${q.s + 1}. ${esc(S[q.s])}</div><p class="qtext">${esc(q.q)}</p>
+    <div class="opts">${optsHtml(it, 'review')}</div>
+    <div class="fb ${ok ? 'g' : 'r'}">${ok ? 'Вы ответили верно.' : it.p === null ? 'Нет ответа. Правильный ответ: ' + L[it.o.indexOf(String(q.c))] : 'Ваш ответ ' + L[it.p] + ' неверный. Правильный ответ: ' + L[it.o.indexOf(String(q.c))]}</div></div>
+    <div class="pnav"><button class="btn alt" data-act="rprev" ${i ? '' : 'disabled'}>Назад</button>
+    ${i + 1 < h.items.length ? `<button class="btn" data-act="rnext">Далее</button>` : `<button class="btn" data-act="go" data-v="result" data-id="${h.id}">К итогам</button>`}</div>
+    <div class="grid">${h.items.map((x, j) => `<button class="${isOk(x) ? 'g' : 'r'} ${j === i ? 'cur' : ''}" data-act="rjump" data-i="${j}" aria-label="Вопрос ${j + 1}">${j + 1}</button>`).join('')}</div>
+    <div class="row" style="margin-top:20px">${bad ? `<button class="btn red" data-act="fix" data-id="${h.id}">Работа над ошибками (${bad})</button>` : ''}<button class="btn alt" data-act="go" data-v="result" data-id="${h.id}">К итогам</button></div></div>`;
+}
+
+function vProgress() {
+  const t = stats(), mk = mistakes(), mocks = t.mocks.slice(0, 15).reverse();
+  return `<div class="sect-h"><h2>Ваш прогресс</h2><button class="btn sm alt" data-act="reset">Сбросить прогресс</button></div>
+  <div class="figs" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:24px">
+    <div class="fig"><b>${t.seen}</b><span>из ${Q.length} вопросов встречалось</span></div>
+    <div class="fig"><b>${t.m}</b><span>освоено (последний ответ верный)</span></div>
+    <div class="fig"><b>${t.a}</b><span>всего ответов</span></div>
+    <div class="fig"><b>${t.a ? t.acc + '%' : '—'}</b><span>точность</span></div>
+    <div class="fig"><b>${t.mocks.length}</b><span>пробных экзаменов</span></div>
+    <div class="fig"><b>${t.best !== null ? t.best + '%' : '—'}</b><span>лучший результат экзамена</span></div>
+  </div>
+  <div class="cols" style="margin-bottom:24px">
+    <div class="panel"><h3>Пробные экзамены</h3>
+      ${mocks.length ? `<div class="mbars">${mocks.map(m => `<div class="${m.score === t.best ? 'hi' : ''}" style="height:${Math.max(m.score, 2)}%" title="${fmtDate(m.start)}"><span>${m.score}</span></div>`).join('')}</div><p class="muted" style="font-size:13px;margin:8px 0 0">Последние ${mocks.length}, слева направо — от старых к новым. Лучший выделен.</p>` : '<div class="empty">Вы ещё не проходили пробный экзамен.</div>'}
+    </div>
+    <div class="panel"><h3>Ошибки</h3>
+      ${mk.length ? `<p class="muted">${plural(mk.length, 'вопрос', 'вопроса', 'вопросов')} с последним неверным ответом.</p><button class="btn red" data-act="mist">Работа над ошибками</button>
+      <ol class="rl" style="margin-top:16px;max-height:340px;overflow:auto">${mk.slice(0, 50).map(id => `<li class="bad"><div class="rq">${esc(byId[id].q)}</div><div class="rc">Правильно: ${esc(byId[id].o[byId[id].c])}</div></li>`).join('')}</ol>` : '<div class="empty">Ошибок нет.</div>'}
+    </div>
+  </div>
+  <div class="panel" style="margin-bottom:24px"><h3>История сессий</h3>
+    ${st.history.length ? `<ul class="hist">${st.history.map(h => { const it = h.fb ? h.items.filter(x => x.p !== null) : h.items; return `<li><div><b>${esc(h.title)}</b><br><span class="muted" style="font-size:14px">${fmtDate(h.start)} · ${it.filter(isOk).length} из ${it.length} верно · ${fmtDur(h.end - h.start)}</span></div>
+      <div class="row"><span class="pct" style="color:${h.score >= 50 ? 'inherit' : 'var(--acc)'}">${h.score}%</span><button class="btn sm alt" data-act="go" data-v="result" data-id="${h.id}">Подробнее</button></div></li>`; }).join('')}</ul>` : '<div class="empty">Здесь появятся завершённые сессии.</div>'}
+  </div>
+  ${secTable(true)}`;
+}
+
+function render() {
+  const nav = {home: 'home', sections: 'sections', progress: 'progress'}[view.name];
+  document.querySelectorAll('#nav button').forEach(b => b.setAttribute('aria-current', b.dataset.v === nav));
+  const f = {home: vHome, sections: vSections, progress: vProgress, play: vPlay, result: vResult, review: vReview}[view.name] || vHome;
+  app.innerHTML = f();
+  if (['home', 'sections', 'progress'].includes(view.name) && location.hash !== '#' + view.name) history.replaceState(null, '', '#' + view.name);
+}
+
+/* ---------- actions ---------- */
+function pick(k) {
+  const s = st.active; if (!s) return;
+  const it = s.items[s.cur]; if (k >= it.o.length) return;
+  if (s.fb) { if (it.p !== null) return; it.p = k; record(it); }
+  else it.p = k;
+  save(); render();
+}
+function next() { const s = st.active; if (!s) return; if (s.items[s.cur].p === null) return; if (s.cur + 1 >= s.items.length) finish(); else { s.cur++; save(); render(); } }
+function move(d) { const s = st.active; if (!s) return; const n = s.cur + d; if (n < 0 || n >= s.items.length) return; s.cur = n; save(); render(); }
+
+async function end() {
+  const s = st.active; if (!s) return;
+  if (!s.fb) {
+    const left = s.items.filter(x => x.p === null).length;
+    const c = await ask(left ? `Без ответа ${plural(left, 'вопрос', 'вопроса', 'вопросов')}, они будут засчитаны как неверные. Завершить экзамен?` : 'Завершить экзамен и посмотреть результат?', [['Завершить', 1, 'red'], ['Вернуться', null, 'alt']]);
+    if (!c) return;
+  } else if (s.items.some(x => x.p === null)) {
+    const c = await ask('Завершить сессию? Результаты будут посчитаны по отвеченным вопросам.', [['Завершить', 1, 'red'], ['Продолжить', null, 'alt']]);
+    if (!c) return;
+  }
+  finish();
+}
+
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
+  const d = b.dataset;
+  switch (d.act) {
+    case 'go': go(d.v, d.id ? {id: +d.id} : {}); break;
+    case 'start': start(d.t, {s: +d.s}); break;
+    case 'mist': start('mist', {ids: mistakes()}); break;
+    case 'pick': pick(+d.k); break;
+    case 'next': next(); break;
+    case 'mnext': move(1); break;
+    case 'prev': move(-1); break;
+    case 'jump': st.active.cur = +d.i; save(); render(); break;
+    case 'end': end(); break;
+    case 'filter': view.f = d.f; render(); break;
+    case 'review': go('review', {id: +d.id, i: 0}); break;
+    case 'rprev': view.i--; render(); break;
+    case 'rnext': view.i++; render(); break;
+    case 'rjump': view.i = +d.i; render(); break;
+    case 'fix': { const h = findH(+d.id); start('mist', {ids: h.items.filter(x => !isOk(x)).map(x => x.i), title: 'Ошибки: ' + h.title}); break; }
+    case 'reset': { const c = await ask('Удалить весь прогресс, историю и результаты экзаменов? Это нельзя отменить.', [['Удалить всё', 1, 'red'], ['Отмена', null, 'alt']]); if (c) { st = blank(); save(); render(); } break; }
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || document.getElementById('dlg').open) return;
+  if (view.name === 'play' && st.active) {
+    if (/^[1-6]$/.test(e.key)) { pick(+e.key - 1); e.preventDefault(); }
+    else if (e.key === 'Enter' && st.active.fb) { next(); e.preventDefault(); }
+    else if (e.key === 'ArrowRight' && !st.active.fb) move(1);
+    else if (e.key === 'ArrowLeft' && !st.active.fb) move(-1);
+  } else if (view.name === 'review') {
+    const h = findH(view.id); if (!h) return;
+    if (e.key === 'ArrowRight' && view.i + 1 < h.items.length) { view.i++; render(); }
+    if (e.key === 'ArrowLeft' && view.i > 0) { view.i--; render(); }
+  }
+});
+
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (['home', 'sections', 'progress'].includes(h) && view.name !== h) go(h); });
+
+const h0 = location.hash.slice(1);
+view = {name: ['sections', 'progress'].includes(h0) ? h0 : 'home'};
+render();
+
+/* optional sync with the Claude profile when hosted as an artifact */
+(async () => {
+  try {
+    if (!window.claude || !window.claude.use) return;
+    const [d, u] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+    if (!d || !u) return;
+    const id = await u.id(); if (!id) return;
+    db = d; uid = id;
+    const snap = await db.doc('data/users/' + uid + '/state').get();
+    if (snap.exists) {
+      const r = JSON.parse(snap.data().json);
+      if (r && r.v === 1 && r.updated > st.updated) {
+        st = Object.assign(blank(), r);
+        try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+        if (view.name === 'play' && !st.active) view = {name: 'home'};
+        render();
+      } else if (st.updated > (r && r.updated || 0)) push();
+    } else if (st.updated) push();
+    setFoot('Прогресс сохранён в браузере и в вашем профиле Claude.');
+  } catch (e) {}
+})();
+}
+</script>
+</body>
+</html>
